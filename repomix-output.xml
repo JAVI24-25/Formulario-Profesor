@@ -1,0 +1,983 @@
+This file is a merged representation of the entire codebase, combined into a single document by Repomix.
+
+<file_summary>
+This section contains a summary of this file.
+
+<purpose>
+This file contains a packed representation of the entire repository's contents.
+It is designed to be easily consumable by AI systems for analysis, code review,
+or other automated processes.
+</purpose>
+
+<file_format>
+The content is organized as follows:
+1. This summary section
+2. Repository information
+3. Directory structure
+4. Repository files (if enabled)
+5. Multiple file entries, each consisting of:
+  - File path as an attribute
+  - Full contents of the file
+</file_format>
+
+<usage_guidelines>
+- This file should be treated as read-only. Any changes should be made to the
+  original repository files, not this packed version.
+- When processing this file, use the file path to distinguish
+  between different files in the repository.
+- Be aware that this file may contain sensitive information. Handle it with
+  the same level of security as you would the original repository.
+</usage_guidelines>
+
+<notes>
+- Some files may have been excluded based on .gitignore rules and Repomix's configuration
+- Binary files are not included in this packed representation. Please refer to the Repository Structure section for a complete list of file paths, including binary files
+- Files matching patterns in .gitignore are excluded
+- Files matching default ignore patterns are excluded
+- Files are sorted by Git change count (files with more changes are at the bottom)
+</notes>
+
+</file_summary>
+
+<directory_structure>
+.eslintrc.json
+.gitignore
+.prettierrc
+package.json
+README.md
+src/__tests__/student-validation.test.d.ts
+src/__tests__/student-validation.test.d.ts.map
+src/__tests__/student-validation.test.js
+src/__tests__/student-validation.test.js.map
+src/__tests__/student-validation.test.ts
+src/__tests__/teacher-registration.test.d.ts
+src/__tests__/teacher-registration.test.d.ts.map
+src/__tests__/teacher-registration.test.js
+src/__tests__/teacher-registration.test.js.map
+src/__tests__/teacher-registration.test.ts
+src/interfaces/IInstitution.d.ts
+src/interfaces/IInstitution.d.ts.map
+src/interfaces/IInstitution.js
+src/interfaces/IInstitution.js.map
+src/interfaces/IInstitution.ts
+src/interfaces/IStudent.d.ts
+src/interfaces/IStudent.d.ts.map
+src/interfaces/IStudent.js
+src/interfaces/IStudent.js.map
+src/interfaces/IStudent.ts
+src/interfaces/ITeacher.d.ts
+src/interfaces/ITeacher.d.ts.map
+src/interfaces/ITeacher.js
+src/interfaces/ITeacher.js.map
+src/interfaces/ITeacher.ts
+src/services/studentValidationService.d.ts
+src/services/studentValidationService.d.ts.map
+src/services/studentValidationService.js
+src/services/studentValidationService.js.map
+src/services/studentValidationService.ts
+src/services/validationService.d.ts
+src/services/validationService.d.ts.map
+src/services/validationService.js
+src/services/validationService.js.map
+src/services/validationService.ts
+tsconfig.json
+</directory_structure>
+
+<files>
+This section contains the contents of the repository's files.
+
+<file path=".eslintrc.json">
+{
+  "root": true,
+  "parser": "@typescript-eslint/parser",
+  "parserOptions": {
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+  },
+  "plugins": ["@typescript-eslint"],
+  "extends": [
+    "eslint:recommended",
+    "plugin:@typescript-eslint/recommended",
+    "prettier"
+  ],
+  "rules": {
+    "@typescript-eslint/no-explicit-any": "error",
+    "@typescript-eslint/no-unused-vars": ["warn", { "argsIgnorePattern": "^_" }],
+    "@typescript-eslint/no-floating-promises": "error",
+    "no-console": ["warn", { "allow": ["warn", "error"] }]
+  }
+}
+</file>
+
+<file path=".gitignore">
+# Dependencies
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Production builds
+dist/
+build/
+out/
+
+# Environment variables
+.env
+.env.local
+.env.production
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Logs
+logs/
+*.log
+
+# Uploads
+uploads/
+temp/
+
+# Coverage
+coverage/
+.nyc_output/
+
+# TypeScript cache
+*.tsbuildinfo
+
+# Jest
+jest.config.js
+
+# Temporary files
+tmp/
+temp/
+
+# Package locks (optional, usually keep package-lock.json)
+# package-lock.json
+</file>
+
+<file path=".prettierrc">
+{
+  "printWidth": 90,
+  "tabWidth": 2,
+  "useTabs": false,
+  "semi": true,
+  "singleQuote": true,
+  "trailingComma": "all",
+  "bracketSpacing": true,
+  "arrowParens": "always",
+  "endOfLine": "lf",
+  "bracketSameLine": false
+}
+</file>
+
+<file path="package.json">
+{
+    "name":  "formulario-profesor",
+    "version":  "1.0.0",
+    "description":  "",
+    "main":  "index.js",
+    "scripts":  {
+                    "test:watch":  "jest --watch",
+                    "build":  "tsc",
+                    "start":  "node dist/server.js",
+                    "lint":  "eslint . --ext .ts",
+                    "format":  "prettier --write .",
+                    "test":  "jest",
+                    "lint:fix":  "eslint . --ext .ts --fix",
+                    "test:coverage":  "jest --coverage",
+                    "format:check":  "prettier --check .",
+                    "dev":  "nodemon src/server.ts"
+                },
+    "repository":  {
+                       "type":  "git",
+                       "url":  "git+https://github.com/JAVI24-25/Formulario-Profesor.git"
+                   },
+    "keywords":  [
+
+                 ],
+    "author":  "",
+    "license":  "ISC",
+    "bugs":  {
+                 "url":  "https://github.com/JAVI24-25/Formulario-Profesor/issues"
+             },
+    "homepage":  "https://github.com/JAVI24-25/Formulario-Profesor#readme",
+    "devDependencies":  {
+                            "@types/cors":  "^2.8.19",
+                            "@types/express":  "^5.0.6",
+                            "@types/jest":  "^30.0.0",
+                            "@types/multer":  "^2.1.0",
+                            "@types/node":  "^25.5.2",
+                            "@types/nodemailer":  "^8.0.0",
+                            "@types/supertest":  "^7.2.0",
+                            "@types/xlsx":  "^0.0.35",
+                            "@typescript-eslint/eslint-plugin":  "^8.58.0",
+                            "@typescript-eslint/parser":  "^8.58.0",
+                            "eslint":  "^10.2.0",
+                            "eslint-config-prettier":  "^10.1.8",
+                            "eslint-plugin-prettier":  "^5.5.5",
+                            "jest":  "^30.3.0",
+                            "nodemon":  "^3.1.14",
+                            "prettier":  "^3.8.1",
+                            "supertest":  "^7.2.2",
+                            "ts-jest":  "^29.4.9",
+                            "typescript":  "^6.0.2"
+                        }
+}
+</file>
+
+<file path="README.md">
+# Formulario-Profesor
+</file>
+
+<file path="src/__tests__/student-validation.test.d.ts">
+export {};
+//# sourceMappingURL=student-validation.test.d.ts.map
+</file>
+
+<file path="src/__tests__/student-validation.test.d.ts.map">
+{"version":3,"file":"student-validation.test.d.ts","sourceRoot":"","sources":["student-validation.test.ts"],"names":[],"mappings":""}
+</file>
+
+<file path="src/__tests__/student-validation.test.js">
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+const studentValidationService_1 = require("../services/studentValidationService");
+const IStudent_1 = require("../interfaces/IStudent");
+describe("Student Data Validation Tests", () => {
+    describe("validateCourseRange", () => {
+        it("should accept courses from 1 to 6", () => {
+            for (let course = 1; course <= 6; course++) {
+                expect((0, studentValidationService_1.validateCourseRange)(course)).toBe(true);
+            }
+        });
+        it("should reject courses outside 1-6 range", () => {
+            expect((0, studentValidationService_1.validateCourseRange)(0)).toBe(false);
+            expect((0, studentValidationService_1.validateCourseRange)(7)).toBe(false);
+            expect((0, studentValidationService_1.validateCourseRange)(-1)).toBe(false);
+        });
+    });
+    describe("validateDateFormat", () => {
+        it("should validate correct date format", () => {
+            const validDate = new Date("2000-01-01");
+            expect((0, studentValidationService_1.validateDateFormat)(validDate)).toBe(true);
+        });
+        it("should reject invalid dates", () => {
+            const invalidDate = new Date("invalid");
+            expect((0, studentValidationService_1.validateDateFormat)(invalidDate)).toBe(false);
+        });
+    });
+    describe("validateStudentData", () => {
+        it("should validate complete and correct student data", () => {
+            const validStudent = {
+                nombresEstudiante: "María",
+                apellidosEstudiante: "González",
+                primariaSecundaria: "Primaria",
+                curso: 5,
+                fechaNacimiento: new Date("2010-05-15"),
+            };
+            const result = (0, studentValidationService_1.validateStudentData)(validStudent);
+            expect(result.isValid).toBe(true);
+            expect(result.errors).toHaveLength(0);
+        });
+        it("should reject empty student names", () => {
+            const invalidStudent = {
+                nombresEstudiante: "",
+                apellidosEstudiante: "González",
+                primariaSecundaria: "Primaria",
+                curso: 5,
+                fechaNacimiento: new Date("2010-05-15"),
+            };
+            const result = (0, studentValidationService_1.validateStudentData)(invalidStudent);
+            expect(result.isValid).toBe(false);
+            expect(result.errors).toContain("Student first name is required");
+        });
+    });
+});
+//# sourceMappingURL=student-validation.test.js.map
+</file>
+
+<file path="src/__tests__/student-validation.test.js.map">
+{"version":3,"file":"student-validation.test.js","sourceRoot":"","sources":["student-validation.test.ts"],"names":[],"mappings":";;AAAA,mFAAoH;AACpH,qDAAuD;AAEvD,QAAQ,CAAC,+BAA+B,EAAE,GAAG,EAAE;IAC7C,QAAQ,CAAC,qBAAqB,EAAE,GAAG,EAAE;QACnC,EAAE,CAAC,mCAAmC,EAAE,GAAG,EAAE;YAC3C,KAAK,IAAI,MAAM,GAAG,CAAC,EAAE,MAAM,IAAI,CAAC,EAAE,MAAM,EAAE,EAAE,CAAC;gBAC3C,MAAM,CAAC,IAAA,8CAAmB,EAAC,MAAM,CAAC,CAAC,CAAC,IAAI,CAAC,IAAI,CAAC,CAAC;YACjD,CAAC;QACH,CAAC,CAAC,CAAC;QAEH,EAAE,CAAC,yCAAyC,EAAE,GAAG,EAAE;YACjD,MAAM,CAAC,IAAA,8CAAmB,EAAC,CAAC,CAAC,CAAC,CAAC,IAAI,CAAC,KAAK,CAAC,CAAC;YAC3C,MAAM,CAAC,IAAA,8CAAmB,EAAC,CAAC,CAAC,CAAC,CAAC,IAAI,CAAC,KAAK,CAAC,CAAC;YAC3C,MAAM,CAAC,IAAA,8CAAmB,EAAC,CAAC,CAAC,CAAC,CAAC,CAAC,IAAI,CAAC,KAAK,CAAC,CAAC;QAC9C,CAAC,CAAC,CAAC;IACL,CAAC,CAAC,CAAC;IAEH,QAAQ,CAAC,oBAAoB,EAAE,GAAG,EAAE;QAClC,EAAE,CAAC,qCAAqC,EAAE,GAAG,EAAE;YAC7C,MAAM,SAAS,GAAG,IAAI,IAAI,CAAC,YAAY,CAAC,CAAC;YACzC,MAAM,CAAC,IAAA,6CAAkB,EAAC,SAAS,CAAC,CAAC,CAAC,IAAI,CAAC,IAAI,CAAC,CAAC;QACnD,CAAC,CAAC,CAAC;QAEH,EAAE,CAAC,6BAA6B,EAAE,GAAG,EAAE;YACrC,MAAM,WAAW,GAAG,IAAI,IAAI,CAAC,SAAS,CAAC,CAAC;YACxC,MAAM,CAAC,IAAA,6CAAkB,EAAC,WAAW,CAAC,CAAC,CAAC,IAAI,CAAC,KAAK,CAAC,CAAC;QACtD,CAAC,CAAC,CAAC;IACL,CAAC,CAAC,CAAC;IAEH,QAAQ,CAAC,qBAAqB,EAAE,GAAG,EAAE;QACnC,EAAE,CAAC,mDAAmD,EAAE,GAAG,EAAE;YAC3D,MAAM,YAAY,GAAkB;gBAClC,iBAAiB,EAAE,OAAO;gBAC1B,mBAAmB,EAAE,UAAU;gBAC/B,kBAAkB,EAAE,UAAU;gBAC9B,KAAK,EAAE,CAAC;gBACR,eAAe,EAAE,IAAI,IAAI,CAAC,YAAY,CAAC;aACxC,CAAC;YAEF,MAAM,MAAM,GAAG,IAAA,8CAAmB,EAAC,YAAY,CAAC,CAAC;YACjD,MAAM,CAAC,MAAM,CAAC,OAAO,CAAC,CAAC,IAAI,CAAC,IAAI,CAAC,CAAC;YAClC,MAAM,CAAC,MAAM,CAAC,MAAM,CAAC,CAAC,YAAY,CAAC,CAAC,CAAC,CAAC;QACxC,CAAC,CAAC,CAAC;QAEH,EAAE,CAAC,mCAAmC,EAAE,GAAG,EAAE;YAC3C,MAAM,cAAc,GAAkB;gBACpC,iBAAiB,EAAE,EAAE;gBACrB,mBAAmB,EAAE,UAAU;gBAC/B,kBAAkB,EAAE,UAAU;gBAC9B,KAAK,EAAE,CAAC;gBACR,eAAe,EAAE,IAAI,IAAI,CAAC,YAAY,CAAC;aACxC,CAAC;YAEF,MAAM,MAAM,GAAG,IAAA,8CAAmB,EAAC,cAAc,CAAC,CAAC;YACnD,MAAM,CAAC,MAAM,CAAC,OAAO,CAAC,CAAC,IAAI,CAAC,KAAK,CAAC,CAAC;YACnC,MAAM,CAAC,MAAM,CAAC,MAAM,CAAC,CAAC,SAAS,CAAC,gCAAgC,CAAC,CAAC;QACpE,CAAC,CAAC,CAAC;IACL,CAAC,CAAC,CAAC;AACL,CAAC,CAAC,CAAC"}
+</file>
+
+<file path="src/__tests__/student-validation.test.ts">
+import { validateStudentData, validateCourseRange, validateDateFormat } from "../services/studentValidationService";
+import type { IStudentExcel } from "../interfaces/IStudent";
+
+describe("Student Data Validation Tests", () => {
+  describe("validateCourseRange", () => {
+    it("should accept courses from 1 to 6", () => {
+      for (let course = 1; course <= 6; course++) {
+        expect(validateCourseRange(course)).toBe(true);
+      }
+    });
+
+    it("should reject courses outside 1-6 range", () => {
+      expect(validateCourseRange(0)).toBe(false);
+      expect(validateCourseRange(7)).toBe(false);
+      expect(validateCourseRange(-1)).toBe(false);
+    });
+  });
+
+  describe("validateDateFormat", () => {
+    it("should validate correct date format", () => {
+      const validDate = new Date("2000-01-01");
+      expect(validateDateFormat(validDate)).toBe(true);
+    });
+
+    it("should reject invalid dates", () => {
+      const invalidDate = new Date("invalid");
+      expect(validateDateFormat(invalidDate)).toBe(false);
+    });
+  });
+
+  describe("validateStudentData", () => {
+    it("should validate complete and correct student data", () => {
+      const validStudent: IStudentExcel = {
+        nombresEstudiante: "María",
+        apellidosEstudiante: "González",
+        primariaSecundaria: "Primaria",
+        curso: 5,
+        fechaNacimiento: new Date("2010-05-15"),
+      };
+
+      const result = validateStudentData(validStudent);
+      expect(result.isValid).toBe(true);
+      expect(result.errors).toHaveLength(0);
+    });
+
+    it("should reject empty student names", () => {
+      const invalidStudent: IStudentExcel = {
+        nombresEstudiante: "",
+        apellidosEstudiante: "González",
+        primariaSecundaria: "Primaria",
+        curso: 5,
+        fechaNacimiento: new Date("2010-05-15"),
+      };
+
+      const result = validateStudentData(invalidStudent);
+      expect(result.isValid).toBe(false);
+      expect(result.errors).toContain("Student first name is required");
+    });
+  });
+});
+</file>
+
+<file path="src/__tests__/teacher-registration.test.d.ts">
+export {};
+//# sourceMappingURL=teacher-registration.test.d.ts.map
+</file>
+
+<file path="src/__tests__/teacher-registration.test.d.ts.map">
+{"version":3,"file":"teacher-registration.test.d.ts","sourceRoot":"","sources":["teacher-registration.test.ts"],"names":[],"mappings":""}
+</file>
+
+<file path="src/__tests__/teacher-registration.test.js">
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+const validationService_1 = require("../services/validationService");
+const ITeacher_1 = require("../interfaces/ITeacher");
+describe("Teacher Registration Tests", () => {
+    describe("validateTeacherData", () => {
+        it("should validate correct teacher data", () => {
+            const validTeacher = {
+                fullName: "Juan Pérez",
+                email: "juan@example.com",
+                institutionName: "Colegio San José",
+            };
+            const result = (0, validationService_1.validateTeacherData)(validTeacher);
+            expect(result.isValid).toBe(true);
+            expect(result.errors).toHaveLength(0);
+        });
+        it("should reject empty fullName", () => {
+            const invalidTeacher = {
+                fullName: "",
+                email: "juan@example.com",
+                institutionName: "Colegio San José",
+            };
+            const result = (0, validationService_1.validateTeacherData)(invalidTeacher);
+            expect(result.isValid).toBe(false);
+            expect(result.errors).toContain("Full name is required");
+        });
+        it("should reject invalid email", () => {
+            const invalidTeacher = {
+                fullName: "Juan Pérez",
+                email: "invalid-email",
+                institutionName: "Colegio San José",
+            };
+            const result = (0, validationService_1.validateTeacherData)(invalidTeacher);
+            expect(result.isValid).toBe(false);
+            expect(result.errors).toContain("Invalid email format");
+        });
+        it("should reject empty institution name", () => {
+            const invalidTeacher = {
+                fullName: "Juan Pérez",
+                email: "juan@example.com",
+                institutionName: "",
+            };
+            const result = (0, validationService_1.validateTeacherData)(invalidTeacher);
+            expect(result.isValid).toBe(false);
+            expect(result.errors).toContain("Institution name is required");
+        });
+    });
+    describe("validateExcelHeaders", () => {
+        it("should validate correct Excel headers", () => {
+            const validHeaders = [
+                "Nombres estudiante",
+                "Apellidos estudiante",
+                "Primaria/secundaria",
+                "Curso(numeral 1 a 6)",
+                "Fecha de nacimiento",
+            ];
+            const result = (0, validationService_1.validateExcelHeaders)(validHeaders);
+            expect(result.isValid).toBe(true);
+            expect(result.errors).toHaveLength(0);
+        });
+        it("should reject missing headers", () => {
+            const invalidHeaders = [
+                "Nombres estudiante",
+                "Apellidos estudiante",
+                "Curso(numeral 1 a 6)",
+            ];
+            const result = (0, validationService_1.validateExcelHeaders)(invalidHeaders);
+            expect(result.isValid).toBe(false);
+            expect(result.errors).toContain("Missing required header: Primaria/secundaria");
+            expect(result.errors).toContain("Missing required header: Fecha de nacimiento");
+        });
+    });
+});
+//# sourceMappingURL=teacher-registration.test.js.map
+</file>
+
+<file path="src/__tests__/teacher-registration.test.js.map">
+{"version":3,"file":"teacher-registration.test.js","sourceRoot":"","sources":["teacher-registration.test.ts"],"names":[],"mappings":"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"}
+</file>
+
+<file path="src/__tests__/teacher-registration.test.ts">
+import { validateTeacherData, validateExcelHeaders } from "../services/validationService";
+import type { ITeacherRegistration } from "../interfaces/ITeacher";
+
+describe("Teacher Registration Tests", () => {
+  describe("validateTeacherData", () => {
+    it("should validate correct teacher data", () => {
+      const validTeacher: ITeacherRegistration = {
+        fullName: "Juan Pérez",
+        email: "juan@example.com",
+        institutionName: "Colegio San José",
+      };
+
+      const result = validateTeacherData(validTeacher);
+      expect(result.isValid).toBe(true);
+      expect(result.errors).toHaveLength(0);
+    });
+
+    it("should reject empty fullName", () => {
+      const invalidTeacher: ITeacherRegistration = {
+        fullName: "",
+        email: "juan@example.com",
+        institutionName: "Colegio San José",
+      };
+
+      const result = validateTeacherData(invalidTeacher);
+      expect(result.isValid).toBe(false);
+      expect(result.errors).toContain("Full name is required");
+    });
+
+    it("should reject invalid email", () => {
+      const invalidTeacher: ITeacherRegistration = {
+        fullName: "Juan Pérez",
+        email: "invalid-email",
+        institutionName: "Colegio San José",
+      };
+
+      const result = validateTeacherData(invalidTeacher);
+      expect(result.isValid).toBe(false);
+      expect(result.errors).toContain("Invalid email format");
+    });
+
+    it("should reject empty institution name", () => {
+      const invalidTeacher: ITeacherRegistration = {
+        fullName: "Juan Pérez",
+        email: "juan@example.com",
+        institutionName: "",
+      };
+
+      const result = validateTeacherData(invalidTeacher);
+      expect(result.isValid).toBe(false);
+      expect(result.errors).toContain("Institution name is required");
+    });
+  });
+
+  describe("validateExcelHeaders", () => {
+    it("should validate correct Excel headers", () => {
+      const validHeaders = [
+        "Nombres estudiante",
+        "Apellidos estudiante",
+        "Primaria/secundaria",
+        "Curso(numeral 1 a 6)",
+        "Fecha de nacimiento",
+      ];
+
+      const result = validateExcelHeaders(validHeaders);
+      expect(result.isValid).toBe(true);
+      expect(result.errors).toHaveLength(0);
+    });
+
+    it("should reject missing headers", () => {
+      const invalidHeaders = [
+        "Nombres estudiante",
+        "Apellidos estudiante",
+        "Curso(numeral 1 a 6)",
+      ];
+
+      const result = validateExcelHeaders(invalidHeaders);
+      expect(result.isValid).toBe(false);
+      expect(result.errors).toContain("Missing required header: Primaria/secundaria");
+      expect(result.errors).toContain("Missing required header: Fecha de nacimiento");
+    });
+  });
+});
+</file>
+
+<file path="src/interfaces/IInstitution.d.ts">
+export interface IInstitution {
+    id: string;
+    name: string;
+    createdAt: Date;
+}
+export interface IInstitutionCatalog {
+    institutions: IInstitution[];
+    addInstitution(name: string): IInstitution;
+    findInstitution(name: string): IInstitution | undefined;
+}
+//# sourceMappingURL=IInstitution.d.ts.map
+</file>
+
+<file path="src/interfaces/IInstitution.d.ts.map">
+{"version":3,"file":"IInstitution.d.ts","sourceRoot":"","sources":["IInstitution.ts"],"names":[],"mappings":"AAAA,MAAM,WAAW,YAAY;IAC3B,EAAE,EAAE,MAAM,CAAC;IACX,IAAI,EAAE,MAAM,CAAC;IACb,SAAS,EAAE,IAAI,CAAC;CACjB;AAED,MAAM,WAAW,mBAAmB;IAClC,YAAY,EAAE,YAAY,EAAE,CAAC;IAC7B,cAAc,CAAC,IAAI,EAAE,MAAM,GAAG,YAAY,CAAC;IAC3C,eAAe,CAAC,IAAI,EAAE,MAAM,GAAG,YAAY,GAAG,SAAS,CAAC;CACzD"}
+</file>
+
+<file path="src/interfaces/IInstitution.js">
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+//# sourceMappingURL=IInstitution.js.map
+</file>
+
+<file path="src/interfaces/IInstitution.js.map">
+{"version":3,"file":"IInstitution.js","sourceRoot":"","sources":["IInstitution.ts"],"names":[],"mappings":""}
+</file>
+
+<file path="src/interfaces/IInstitution.ts">
+export interface IInstitution {
+  id: string;
+  name: string;
+  createdAt: Date;
+}
+
+export interface IInstitutionCatalog {
+  institutions: IInstitution[];
+  addInstitution(name: string): IInstitution;
+  findInstitution(name: string): IInstitution | undefined;
+}
+</file>
+
+<file path="src/interfaces/IStudent.d.ts">
+export interface IStudentExcel {
+    nombresEstudiante: string;
+    apellidosEstudiante: string;
+    primariaSecundaria: string;
+    curso: number;
+    fechaNacimiento: Date;
+}
+export interface IStudent extends IStudentExcel {
+    id: string;
+    teacherId: string;
+    registrationDate: Date;
+}
+export interface IStudentValidationResult {
+    isValid: boolean;
+    errors: string[];
+    validStudents: IStudentExcel[];
+    invalidStudents: IStudentExcel[];
+}
+//# sourceMappingURL=IStudent.d.ts.map
+</file>
+
+<file path="src/interfaces/IStudent.d.ts.map">
+{"version":3,"file":"IStudent.d.ts","sourceRoot":"","sources":["IStudent.ts"],"names":[],"mappings":"AAAA,MAAM,WAAW,aAAa;IAC5B,iBAAiB,EAAE,MAAM,CAAC;IAC1B,mBAAmB,EAAE,MAAM,CAAC;IAC5B,kBAAkB,EAAE,MAAM,CAAC;IAC3B,KAAK,EAAE,MAAM,CAAC;IACd,eAAe,EAAE,IAAI,CAAC;CACvB;AAED,MAAM,WAAW,QAAS,SAAQ,aAAa;IAC7C,EAAE,EAAE,MAAM,CAAC;IACX,SAAS,EAAE,MAAM,CAAC;IAClB,gBAAgB,EAAE,IAAI,CAAC;CACxB;AAED,MAAM,WAAW,wBAAwB;IACvC,OAAO,EAAE,OAAO,CAAC;IACjB,MAAM,EAAE,MAAM,EAAE,CAAC;IACjB,aAAa,EAAE,aAAa,EAAE,CAAC;IAC/B,eAAe,EAAE,aAAa,EAAE,CAAC;CAClC"}
+</file>
+
+<file path="src/interfaces/IStudent.js">
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+//# sourceMappingURL=IStudent.js.map
+</file>
+
+<file path="src/interfaces/IStudent.js.map">
+{"version":3,"file":"IStudent.js","sourceRoot":"","sources":["IStudent.ts"],"names":[],"mappings":""}
+</file>
+
+<file path="src/interfaces/IStudent.ts">
+export interface IStudentExcel {
+  nombresEstudiante: string;
+  apellidosEstudiante: string;
+  primariaSecundaria: string;
+  curso: number;
+  fechaNacimiento: Date;
+}
+
+export interface IStudent extends IStudentExcel {
+  id: string;
+  teacherId: string;
+  registrationDate: Date;
+}
+
+export interface IStudentValidationResult {
+  isValid: boolean;
+  errors: string[];
+  validStudents: IStudentExcel[];
+  invalidStudents: IStudentExcel[];
+}
+</file>
+
+<file path="src/interfaces/ITeacher.d.ts">
+export interface ITeacher {
+    id: string;
+    fullName: string;
+    email: string;
+    institutionId: string;
+    registrationDate: Date;
+}
+export interface ITeacherRegistration {
+    fullName: string;
+    email: string;
+    institutionName: string;
+}
+export interface ITeacherResponse {
+    success: boolean;
+    message: string;
+    teacherId?: string;
+    errors?: string[];
+}
+//# sourceMappingURL=ITeacher.d.ts.map
+</file>
+
+<file path="src/interfaces/ITeacher.d.ts.map">
+{"version":3,"file":"ITeacher.d.ts","sourceRoot":"","sources":["ITeacher.ts"],"names":[],"mappings":"AAAA,MAAM,WAAW,QAAQ;IACvB,EAAE,EAAE,MAAM,CAAC;IACX,QAAQ,EAAE,MAAM,CAAC;IACjB,KAAK,EAAE,MAAM,CAAC;IACd,aAAa,EAAE,MAAM,CAAC;IACtB,gBAAgB,EAAE,IAAI,CAAC;CACxB;AAED,MAAM,WAAW,oBAAoB;IACnC,QAAQ,EAAE,MAAM,CAAC;IACjB,KAAK,EAAE,MAAM,CAAC;IACd,eAAe,EAAE,MAAM,CAAC;CACzB;AAED,MAAM,WAAW,gBAAgB;IAC/B,OAAO,EAAE,OAAO,CAAC;IACjB,OAAO,EAAE,MAAM,CAAC;IAChB,SAAS,CAAC,EAAE,MAAM,CAAC;IACnB,MAAM,CAAC,EAAE,MAAM,EAAE,CAAC;CACnB"}
+</file>
+
+<file path="src/interfaces/ITeacher.js">
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+//# sourceMappingURL=ITeacher.js.map
+</file>
+
+<file path="src/interfaces/ITeacher.js.map">
+{"version":3,"file":"ITeacher.js","sourceRoot":"","sources":["ITeacher.ts"],"names":[],"mappings":""}
+</file>
+
+<file path="src/interfaces/ITeacher.ts">
+export interface ITeacher {
+  id: string;
+  fullName: string;
+  email: string;
+  institutionId: string;
+  registrationDate: Date;
+}
+
+export interface ITeacherRegistration {
+  fullName: string;
+  email: string;
+  institutionName: string;
+}
+
+export interface ITeacherResponse {
+  success: boolean;
+  message: string;
+  teacherId?: string;
+  errors?: string[];
+}
+</file>
+
+<file path="src/services/studentValidationService.d.ts">
+import { IStudentExcel } from "../interfaces/IStudent";
+interface ValidationResult {
+    isValid: boolean;
+    errors: string[];
+}
+export declare const validateCourseRange: (course: number) => boolean;
+export declare const validateDateFormat: (date: Date) => boolean;
+export declare const validateStudentData: (student: IStudentExcel) => ValidationResult;
+export {};
+//# sourceMappingURL=studentValidationService.d.ts.map
+</file>
+
+<file path="src/services/studentValidationService.d.ts.map">
+{"version":3,"file":"studentValidationService.d.ts","sourceRoot":"","sources":["studentValidationService.ts"],"names":[],"mappings":"AAAA,OAAO,EAAE,aAAa,EAAE,MAAM,wBAAwB,CAAC;AAEvD,UAAU,gBAAgB;IACxB,OAAO,EAAE,OAAO,CAAC;IACjB,MAAM,EAAE,MAAM,EAAE,CAAC;CAClB;AAED,eAAO,MAAM,mBAAmB,GAAI,QAAQ,MAAM,KAAG,OAEpD,CAAC;AAEF,eAAO,MAAM,kBAAkB,GAAI,MAAM,IAAI,KAAG,OAE/C,CAAC;AAEF,eAAO,MAAM,mBAAmB,GAAI,SAAS,aAAa,KAAG,gBA2B5D,CAAC"}
+</file>
+
+<file path="src/services/studentValidationService.js">
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.validateStudentData = exports.validateDateFormat = exports.validateCourseRange = void 0;
+const IStudent_1 = require("../interfaces/IStudent");
+const validateCourseRange = (course) => {
+    return course >= 1 && course <= 6;
+};
+exports.validateCourseRange = validateCourseRange;
+const validateDateFormat = (date) => {
+    return date instanceof Date && !isNaN(date.getTime());
+};
+exports.validateDateFormat = validateDateFormat;
+const validateStudentData = (student) => {
+    const errors = [];
+    if (!student.nombresEstudiante || student.nombresEstudiante.trim() === "") {
+        errors.push("Student first name is required");
+    }
+    if (!student.apellidosEstudiante || student.apellidosEstudiante.trim() === "") {
+        errors.push("Student last name is required");
+    }
+    if (!student.primariaSecundaria || student.primariaSecundaria.trim() === "") {
+        errors.push("Education level is required");
+    }
+    if (!(0, exports.validateCourseRange)(student.curso)) {
+        errors.push("Course must be between 1 and 6");
+    }
+    if (!(0, exports.validateDateFormat)(student.fechaNacimiento)) {
+        errors.push("Invalid date format for birth date");
+    }
+    return {
+        isValid: errors.length === 0,
+        errors,
+    };
+};
+exports.validateStudentData = validateStudentData;
+//# sourceMappingURL=studentValidationService.js.map
+</file>
+
+<file path="src/services/studentValidationService.js.map">
+{"version":3,"file":"studentValidationService.js","sourceRoot":"","sources":["studentValidationService.ts"],"names":[],"mappings":";;;AAAA,qDAAuD;AAOhD,MAAM,mBAAmB,GAAG,CAAC,MAAc,EAAW,EAAE;IAC7D,OAAO,MAAM,IAAI,CAAC,IAAI,MAAM,IAAI,CAAC,CAAC;AACpC,CAAC,CAAC;AAFW,QAAA,mBAAmB,uBAE9B;AAEK,MAAM,kBAAkB,GAAG,CAAC,IAAU,EAAW,EAAE;IACxD,OAAO,IAAI,YAAY,IAAI,IAAI,CAAC,KAAK,CAAC,IAAI,CAAC,OAAO,EAAE,CAAC,CAAC;AACxD,CAAC,CAAC;AAFW,QAAA,kBAAkB,sBAE7B;AAEK,MAAM,mBAAmB,GAAG,CAAC,OAAsB,EAAoB,EAAE;IAC9E,MAAM,MAAM,GAAa,EAAE,CAAC;IAE5B,IAAI,CAAC,OAAO,CAAC,iBAAiB,IAAI,OAAO,CAAC,iBAAiB,CAAC,IAAI,EAAE,KAAK,EAAE,EAAE,CAAC;QAC1E,MAAM,CAAC,IAAI,CAAC,gCAAgC,CAAC,CAAC;IAChD,CAAC;IAED,IAAI,CAAC,OAAO,CAAC,mBAAmB,IAAI,OAAO,CAAC,mBAAmB,CAAC,IAAI,EAAE,KAAK,EAAE,EAAE,CAAC;QAC9E,MAAM,CAAC,IAAI,CAAC,+BAA+B,CAAC,CAAC;IAC/C,CAAC;IAED,IAAI,CAAC,OAAO,CAAC,kBAAkB,IAAI,OAAO,CAAC,kBAAkB,CAAC,IAAI,EAAE,KAAK,EAAE,EAAE,CAAC;QAC5E,MAAM,CAAC,IAAI,CAAC,6BAA6B,CAAC,CAAC;IAC7C,CAAC;IAED,IAAI,CAAC,IAAA,2BAAmB,EAAC,OAAO,CAAC,KAAK,CAAC,EAAE,CAAC;QACxC,MAAM,CAAC,IAAI,CAAC,gCAAgC,CAAC,CAAC;IAChD,CAAC;IAED,IAAI,CAAC,IAAA,0BAAkB,EAAC,OAAO,CAAC,eAAe,CAAC,EAAE,CAAC;QACjD,MAAM,CAAC,IAAI,CAAC,oCAAoC,CAAC,CAAC;IACpD,CAAC;IAED,OAAO;QACL,OAAO,EAAE,MAAM,CAAC,MAAM,KAAK,CAAC;QAC5B,MAAM;KACP,CAAC;AACJ,CAAC,CAAC;AA3BW,QAAA,mBAAmB,uBA2B9B"}
+</file>
+
+<file path="src/services/studentValidationService.ts">
+import { IStudentExcel } from "../interfaces/IStudent";
+
+interface ValidationResult {
+  isValid: boolean;
+  errors: string[];
+}
+
+export const validateCourseRange = (course: number): boolean => {
+  return course >= 1 && course <= 6;
+};
+
+export const validateDateFormat = (date: Date): boolean => {
+  return date instanceof Date && !isNaN(date.getTime());
+};
+
+export const validateStudentData = (student: IStudentExcel): ValidationResult => {
+  const errors: string[] = [];
+
+  if (!student.nombresEstudiante || student.nombresEstudiante.trim() === "") {
+    errors.push("Student first name is required");
+  }
+
+  if (!student.apellidosEstudiante || student.apellidosEstudiante.trim() === "") {
+    errors.push("Student last name is required");
+  }
+
+  if (!student.primariaSecundaria || student.primariaSecundaria.trim() === "") {
+    errors.push("Education level is required");
+  }
+
+  if (!validateCourseRange(student.curso)) {
+    errors.push("Course must be between 1 and 6");
+  }
+
+  if (!validateDateFormat(student.fechaNacimiento)) {
+    errors.push("Invalid date format for birth date");
+  }
+
+  return {
+    isValid: errors.length === 0,
+    errors,
+  };
+};
+</file>
+
+<file path="src/services/validationService.d.ts">
+import { ITeacherRegistration } from "../interfaces/ITeacher";
+interface ValidationResult {
+    isValid: boolean;
+    errors: string[];
+}
+export declare const validateTeacherData: (teacher: ITeacherRegistration) => ValidationResult;
+export declare const validateExcelHeaders: (headers: string[]) => ValidationResult;
+export {};
+//# sourceMappingURL=validationService.d.ts.map
+</file>
+
+<file path="src/services/validationService.d.ts.map">
+{"version":3,"file":"validationService.d.ts","sourceRoot":"","sources":["validationService.ts"],"names":[],"mappings":"AAAA,OAAO,EAAE,oBAAoB,EAAE,MAAM,wBAAwB,CAAC;AAE9D,UAAU,gBAAgB;IACxB,OAAO,EAAE,OAAO,CAAC;IACjB,MAAM,EAAE,MAAM,EAAE,CAAC;CAClB;AAED,eAAO,MAAM,mBAAmB,GAAI,SAAS,oBAAoB,KAAG,gBAoBnE,CAAC;AAEF,eAAO,MAAM,oBAAoB,GAAI,SAAS,MAAM,EAAE,KAAG,gBAqBxD,CAAC"}
+</file>
+
+<file path="src/services/validationService.js">
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.validateExcelHeaders = exports.validateTeacherData = void 0;
+const ITeacher_1 = require("../interfaces/ITeacher");
+const validateTeacherData = (teacher) => {
+    const errors = [];
+    if (!teacher.fullName || teacher.fullName.trim() === "") {
+        errors.push("Full name is required");
+    }
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!teacher.email || !emailRegex.test(teacher.email)) {
+        errors.push("Invalid email format");
+    }
+    if (!teacher.institutionName || teacher.institutionName.trim() === "") {
+        errors.push("Institution name is required");
+    }
+    return {
+        isValid: errors.length === 0,
+        errors,
+    };
+};
+exports.validateTeacherData = validateTeacherData;
+const validateExcelHeaders = (headers) => {
+    const requiredHeaders = [
+        "Nombres estudiante",
+        "Apellidos estudiante",
+        "Primaria/secundaria",
+        "Curso(numeral 1 a 6)",
+        "Fecha de nacimiento",
+    ];
+    const errors = [];
+    requiredHeaders.forEach((required) => {
+        if (!headers.includes(required)) {
+            errors.push(`Missing required header: ${required}`);
+        }
+    });
+    return {
+        isValid: errors.length === 0,
+        errors,
+    };
+};
+exports.validateExcelHeaders = validateExcelHeaders;
+//# sourceMappingURL=validationService.js.map
+</file>
+
+<file path="src/services/validationService.js.map">
+{"version":3,"file":"validationService.js","sourceRoot":"","sources":["validationService.ts"],"names":[],"mappings":";;;AAAA,qDAA8D;AAOvD,MAAM,mBAAmB,GAAG,CAAC,OAA6B,EAAoB,EAAE;IACrF,MAAM,MAAM,GAAa,EAAE,CAAC;IAE5B,IAAI,CAAC,OAAO,CAAC,QAAQ,IAAI,OAAO,CAAC,QAAQ,CAAC,IAAI,EAAE,KAAK,EAAE,EAAE,CAAC;QACxD,MAAM,CAAC,IAAI,CAAC,uBAAuB,CAAC,CAAC;IACvC,CAAC;IAED,MAAM,UAAU,GAAG,4BAA4B,CAAC;IAChD,IAAI,CAAC,OAAO,CAAC,KAAK,IAAI,CAAC,UAAU,CAAC,IAAI,CAAC,OAAO,CAAC,KAAK,CAAC,EAAE,CAAC;QACtD,MAAM,CAAC,IAAI,CAAC,sBAAsB,CAAC,CAAC;IACtC,CAAC;IAED,IAAI,CAAC,OAAO,CAAC,eAAe,IAAI,OAAO,CAAC,eAAe,CAAC,IAAI,EAAE,KAAK,EAAE,EAAE,CAAC;QACtE,MAAM,CAAC,IAAI,CAAC,8BAA8B,CAAC,CAAC;IAC9C,CAAC;IAED,OAAO;QACL,OAAO,EAAE,MAAM,CAAC,MAAM,KAAK,CAAC;QAC5B,MAAM;KACP,CAAC;AACJ,CAAC,CAAC;AApBW,QAAA,mBAAmB,uBAoB9B;AAEK,MAAM,oBAAoB,GAAG,CAAC,OAAiB,EAAoB,EAAE;IAC1E,MAAM,eAAe,GAAG;QACtB,oBAAoB;QACpB,sBAAsB;QACtB,qBAAqB;QACrB,sBAAsB;QACtB,qBAAqB;KACtB,CAAC;IAEF,MAAM,MAAM,GAAa,EAAE,CAAC;IAE5B,eAAe,CAAC,OAAO,CAAC,CAAC,QAAQ,EAAE,EAAE;QACnC,IAAI,CAAC,OAAO,CAAC,QAAQ,CAAC,QAAQ,CAAC,EAAE,CAAC;YAChC,MAAM,CAAC,IAAI,CAAC,4BAA4B,QAAQ,EAAE,CAAC,CAAC;QACtD,CAAC;IACH,CAAC,CAAC,CAAC;IAEH,OAAO;QACL,OAAO,EAAE,MAAM,CAAC,MAAM,KAAK,CAAC;QAC5B,MAAM;KACP,CAAC;AACJ,CAAC,CAAC;AArBW,QAAA,oBAAoB,wBAqB/B"}
+</file>
+
+<file path="src/services/validationService.ts">
+import type { ITeacherRegistration } from "../interfaces/ITeacher";
+
+interface ValidationResult {
+  isValid: boolean;
+  errors: string[];
+}
+
+export const validateTeacherData = (teacher: ITeacherRegistration): ValidationResult => {
+  const errors: string[] = [];
+
+  if (!teacher.fullName || teacher.fullName.trim() === "") {
+    errors.push("Full name is required");
+  }
+
+  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  if (!teacher.email || !emailRegex.test(teacher.email)) {
+    errors.push("Invalid email format");
+  }
+
+  if (!teacher.institutionName || teacher.institutionName.trim() === "") {
+    errors.push("Institution name is required");
+  }
+
+  return {
+    isValid: errors.length === 0,
+    errors,
+  };
+};
+
+export const validateExcelHeaders = (headers: string[]): ValidationResult => {
+  const requiredHeaders = [
+    "Nombres estudiante",
+    "Apellidos estudiante",
+    "Primaria/secundaria",
+    "Curso(numeral 1 a 6)",
+    "Fecha de nacimiento",
+  ];
+
+  const errors: string[] = [];
+
+  requiredHeaders.forEach((required) => {
+    if (!headers.includes(required)) {
+      errors.push(`Missing required header: ${required}`);
+    }
+  });
+
+  return {
+    isValid: errors.length === 0,
+    errors,
+  };
+};
+</file>
+
+<file path="tsconfig.json">
+{
+  // Visit https://aka.ms/tsconfig to read more about this file
+  "compilerOptions": {
+    // File Layout
+    // "rootDir": "./src",
+    // "outDir": "./dist",
+
+    // Environment Settings
+    // See also https://aka.ms/tsconfig/module
+    "module": "nodenext",
+    "target": "esnext",
+    "types": [],
+    // For nodejs:
+    // "lib": ["esnext"],
+    // "types": ["node"],
+    // and npm install -D @types/node
+
+    // Other Outputs
+    "sourceMap": true,
+    "declaration": true,
+    "declarationMap": true,
+
+    // Stricter Typechecking Options
+    "noUncheckedIndexedAccess": true,
+    "exactOptionalPropertyTypes": true,
+
+    // Style Options
+    // "noImplicitReturns": true,
+    // "noImplicitOverride": true,
+    // "noUnusedLocals": true,
+    // "noUnusedParameters": true,
+    // "noFallthroughCasesInSwitch": true,
+    // "noPropertyAccessFromIndexSignature": true,
+
+    // Recommended Options
+    "strict": true,
+    "jsx": "react-jsx",
+    "verbatimModuleSyntax": false,
+    "isolatedModules": true,
+    "noUncheckedSideEffectImports": true,
+    "moduleDetection": "force",
+    "skipLibCheck": true,
+  }
+}
+</file>
+
+</files>

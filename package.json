@@ -1,52 +1,86 @@
 {
-    "name":  "formulario-profesor",
-    "version":  "1.0.0",
-    "description":  "",
-    "main":  "index.js",
-    "scripts":  {
-                    "test:watch":  "jest --watch",
-                    "build":  "tsc",
-                    "start":  "node dist/server.js",
-                    "lint":  "eslint . --ext .ts",
-                    "format":  "prettier --write .",
-                    "test":  "jest",
-                    "lint:fix":  "eslint . --ext .ts --fix",
-                    "test:coverage":  "jest --coverage",
-                    "format:check":  "prettier --check .",
-                    "dev":  "nodemon src/server.ts"
-                },
-    "repository":  {
-                       "type":  "git",
-                       "url":  "git+https://github.com/JAVI24-25/Formulario-Profesor.git"
-                   },
-    "keywords":  [
-
-                 ],
-    "author":  "",
-    "license":  "ISC",
-    "bugs":  {
-                 "url":  "https://github.com/JAVI24-25/Formulario-Profesor/issues"
-             },
-    "homepage":  "https://github.com/JAVI24-25/Formulario-Profesor#readme",
-    "devDependencies":  {
-                            "@types/cors":  "^2.8.19",
-                            "@types/express":  "^5.0.6",
-                            "@types/jest":  "^30.0.0",
-                            "@types/multer":  "^2.1.0",
-                            "@types/node":  "^25.5.2",
-                            "@types/nodemailer":  "^8.0.0",
-                            "@types/supertest":  "^7.2.0",
-                            "@types/xlsx":  "^0.0.35",
-                            "@typescript-eslint/eslint-plugin":  "^8.58.0",
-                            "@typescript-eslint/parser":  "^8.58.0",
-                            "eslint":  "^10.2.0",
-                            "eslint-config-prettier":  "^10.1.8",
-                            "eslint-plugin-prettier":  "^5.5.5",
-                            "jest":  "^30.3.0",
-                            "nodemon":  "^3.1.14",
-                            "prettier":  "^3.8.1",
-                            "supertest":  "^7.2.2",
-                            "ts-jest":  "^29.4.9",
-                            "typescript":  "^6.0.2"
-                        }
+  "name": "formulario-profesor",
+  "version": "1.0.0",
+  "description": "Sistema de registro de profesores y estudiantes con MySQL",
+  "main": "dist/server.js",
+  "scripts": {
+    "test:watch": "jest --watch",
+    "build": "tsc",
+    "start": "node dist/server.js",
+    "lint": "eslint . --ext .ts",
+    "format": "prettier --write .",
+    "test": "jest",
+    "lint:fix": "eslint . --ext .ts --fix",
+    "test:coverage": "jest --coverage",
+    "format:check": "prettier --check .",
+    "dev": "nodemon src/server.ts",
+    "db:create": "npx sequelize-cli db:create",
+    "db:drop": "npx sequelize-cli db:drop",
+    "db:migrate": "npx sequelize-cli db:migrate",
+    "db:migrate:undo": "npx sequelize-cli db:migrate:undo",
+    "db:migrate:undo:all": "npx sequelize-cli db:migrate:undo:all",
+    "db:seed": "npx sequelize-cli db:seed:all",
+    "db:seed:undo": "npx sequelize-cli db:seed:undo",
+    "db:reset": "npm run db:drop && npm run db:create && npm run db:migrate && npm run db:seed",
+    "prepare": "husky install"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/JAVI24-25/Formulario-Profesor.git"
+  },
+  "keywords": [
+    "express",
+    "mysql",
+    "sequelize",
+    "typescript",
+    "tdd",
+    "escolar"
+  ],
+  "author": "Tu Nombre",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/JAVI24-25/Formulario-Profesor/issues"
+  },
+  "homepage": "https://github.com/JAVI24-25/Formulario-Profesor#readme",
+  "devDependencies": {
+    "@types/cors": "^2.8.19",
+    "@types/express": "^5.0.6",
+    "@types/jest": "^30.0.0",
+    "@types/multer": "^2.1.0",
+    "@types/node": "^25.5.2",
+    "@types/nodemailer": "^8.0.0",
+    "@types/sequelize": "^4.28.20",
+    "@types/supertest": "^7.2.0",
+    "@types/xlsx": "^0.0.35",
+    "@typescript-eslint/eslint-plugin": "^8.58.0",
+    "@typescript-eslint/parser": "^8.58.0",
+    "eslint": "^10.2.0",
+    "eslint-config-prettier": "^10.1.8",
+    "eslint-plugin-prettier": "^5.5.5",
+    "husky": "^9.0.0",
+    "jest": "^30.3.0",
+    "lint-staged": "^15.0.0",
+    "nodemon": "^3.1.14",
+    "prettier": "^3.8.1",
+    "supertest": "^7.2.2",
+    "ts-jest": "^29.4.9",
+    "typescript": "^6.0.2"
+  },
+  "dependencies": {
+    "cors": "^2.8.6",
+    "dotenv": "^17.4.1",
+    "express": "^5.2.1",
+    "multer": "^2.1.1",
+    "mysql2": "^3.20.0",
+    "nodemailer": "^8.0.5",
+    "sequelize": "^6.37.8",
+    "sequelize-cli": "^6.6.5",
+    "xlsx": "^0.18.5"
+  },
+  "lint-staged": {
+    "*.{ts,tsx}": [
+      "eslint --fix",
+      "prettier --write"
+    ]
+  }
 }
